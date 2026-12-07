@@ -1,19 +1,29 @@
 # LEETCODE - 2. Add Two Numbers
 
+#Optimal Solution
+
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        BigInteger num1 = getNumber(l1);
-        BigInteger num2 = getNumber(l2);
-
-        BigInteger sum = num1.add(num2);
-
-        String s = sum.toString();
-
         ListNode dummy = new ListNode(0);
         ListNode temp = dummy;
 
-        for (int i = s.length() - 1; i >= 0; i--) {
-            int digit = s.charAt(i) - '0';
+        int carry = 0;
+
+        while (l1 != null || l2 != null || carry != 0) {
+            int sum = carry;
+
+            if (l1 != null) {
+                sum += l1.val;
+                l1 = l1.next;
+            }
+
+            if (l2 != null) {
+                sum += l2.val;
+                l2 = l2.next;
+            }
+
+            int digit = sum % 10;
+            carry = sum / 10;
 
             temp.next = new ListNode(digit);
             temp = temp.next;
@@ -21,16 +31,4 @@ class Solution {
 
         return dummy.next;
     }
-
-    public BigInteger getNumber(ListNode head) {
-        StringBuilder sb = new StringBuilder();
-
-        while (head != null) {
-            sb.append(head.val);
-            head = head.next;
-        }
-
-        return new BigInteger(sb.reverse().toString());
-    }
 }
-
