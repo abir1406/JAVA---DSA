@@ -1,0 +1,44 @@
+# Leetcode - 61. Rotate List
+Brute
+
+class Solution {
+    public ListNode rotateRight(ListNode head, int k) {
+
+        if (head == null || head.next == null) {
+            return head;
+        }
+
+        ArrayList<ListNode> list = new ArrayList<>();
+
+        ListNode temp = head;
+
+        while (temp != null) {
+            list.add(temp);
+            temp = temp.next;
+        }
+
+        int n = list.size();
+        k = k % n;
+
+        if (k == 0) {
+            return head;
+        }
+
+        ListNode dummy = new ListNode(0);
+        temp = dummy;
+
+        for (int i = n - k; i < n; i++) {
+            temp.next = list.get(i);
+            temp = temp.next;
+        }
+
+        for (int i = 0; i < n - k; i++) {
+            temp.next = list.get(i);
+            temp = temp.next;
+        }
+
+        temp.next = null;
+
+        return dummy.next;
+    }
+}
