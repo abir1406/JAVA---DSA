@@ -26,7 +26,6 @@ class Solution {
 
     public int roseGarden(int n, int[] nums, int k, int m) {
 
-        // If we need m bouquets and each bouquet needs k roses
         if ((long) m * k > n) {
             return -1;
         }
@@ -45,14 +44,10 @@ class Solution {
 
             if (canMake(nums, mid, k, m)) {
 
-                // We can make the required bouquets.
-                // Try an earlier day.
                 high = mid - 1;
 
             } else {
 
-                // We cannot make enough bouquets.
-                // Need more days.
                 low = mid + 1;
             }
         }
