@@ -2,25 +2,23 @@
 
 class Solution {
     public ListNode insertAtKthPosition(ListNode head, int X, int K) {
-        ArrayList<Integer> list = new ArrayList<>();
+
+        ListNode newNode = new ListNode(X);
+
+        if (K == 1) {
+            newNode.next = head;
+            return newNode;
+        }
 
         ListNode temp = head;
 
-        while (temp != null) {
-            list.add(temp.val);
+        for (int i = 1; i < K - 1; i++) {
             temp = temp.next;
         }
 
-        list.add(K - 1, X);
+        newNode.next = temp.next;
+        temp.next = newNode;
 
-        ListNode dummy = new ListNode(0);
-        temp = dummy;
-
-        for (int i = 0; i < list.size(); i++) {
-            temp.next = new ListNode(list.get(i));
-            temp = temp.next;
-        }
-
-        return dummy.next;
+        return head;
     }
 }
