@@ -9,7 +9,7 @@ class Solution {
             return head;
         }
 
-        if (head.val == X) {
+        if (head.data == X) {
             newNode.next = head;
             return newNode;
         }
@@ -19,7 +19,7 @@ class Solution {
 
         while (curr != null) {
 
-            if (curr.val == X) {
+            if (curr.data == X) {
                 prev.next = newNode;
                 newNode.next = curr;
                 return head;
