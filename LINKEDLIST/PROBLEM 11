@@ -1,37 +1,38 @@
 # LEETCODE - 328. Odd Even Linked List
-#brute
+
+#Brute Force – Using ArrayList
 
 class Solution {
     public ListNode oddEvenList(ListNode head) {
-        if (head == null || head.next == null) {
+
+        if (head == null) {
             return head;
         }
 
-        List<ListNode> list = new ArrayList<>();
+        ArrayList<Integer> arr = new ArrayList<>();
 
         ListNode temp = head;
 
         while (temp != null) {
-            list.add(temp);
+            arr.add(temp.val);
             temp = temp.next;
         }
 
-        ListNode dummy = new ListNode(0);
-        temp = dummy;
+        temp = head;
 
-        for (int i = 0; i < list.size(); i += 2) {
-            temp.next = list.get(i);
+        // First put odd-position values
+        for (int i = 0; i < arr.size(); i += 2) {
+            temp.val = arr.get(i);
             temp = temp.next;
         }
 
-        for (int i = 1; i < list.size(); i += 2) {
-            temp.next = list.get(i);
+        // Then put even-position values
+        for (int i = 1; i < arr.size(); i += 2) {
+            temp.val = arr.get(i);
             temp = temp.next;
         }
 
-        temp.next = null;
-
-        return dummy.next;
+        return head;
     }
 }
 
@@ -39,6 +40,7 @@ class Solution {
 
 class Solution {
     public ListNode oddEvenList(ListNode head) {
+
         if (head == null || head.next == null) {
             return head;
         }
@@ -48,6 +50,7 @@ class Solution {
         ListNode evenHead = even;
 
         while (even != null && even.next != null) {
+
             odd.next = even.next;
             odd = odd.next;
 
