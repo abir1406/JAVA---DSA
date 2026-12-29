@@ -1,0 +1,38 @@
+#Leetcode - 138. Copy List with Random Pointer
+
+import java.util.*;
+
+class Solution {
+    public Node copyRandomList(Node head) {
+        if (head == null) {
+            return null;
+        }
+
+        ArrayList<Node> original = new ArrayList<>();
+        ArrayList<Node> copy = new ArrayList<>();
+
+        Node temp = head;
+
+        // Step 1: Create copies
+        while (temp != null) {
+            original.add(temp);
+            copy.add(new Node(temp.val));
+            temp = temp.next;
+        }
+
+        // Step 2: Connect next and random
+        for (int i = 0; i < original.size(); i++) {
+
+            if (i < original.size() - 1) {
+                copy.get(i).next = copy.get(i + 1);
+            }
+
+            if (original.get(i).random != null) {
+                int index = original.indexOf(original.get(i).random);
+                copy.get(i).random = copy.get(index);
+            }
+        }
+
+        return copy.get(0);
+    }
+}
